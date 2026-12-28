@@ -4,7 +4,7 @@
 
 ## 流程
 
-1. **过滤**：按 `references/exclusion-rules.md` 建立排除集合，读三份列表（`list-excluded.md`、`list-recommended.md`、`list-collection.md` 仅作基准不作来源），并对候选执行 `scripts/lists.py check` 去重。自动排除本对话已推荐过的游戏与已排除列表中的游戏；用户明确不感兴趣/已收藏/已玩过的同样排除。
+1. **过滤**：按 `references/exclusion-rules.md` 建立排除集合，读两份列表与一份会话缓存（`list-excluded.md`、`reccache.md`、`list-collection.md` 仅作基准不作来源），并对候选执行 `scripts/lists.py check` 去重。自动排除本对话已推荐过的游戏与已排除列表中的游戏；用户明确不感兴趣/已收藏/已玩过的同样排除。
 2. **候选**：读取 `references/list-collection.md` 提炼用户在各分类下的偏好与画面/品质基准，从六类中挑选未命中排除集合的候选游戏，覆盖或侧重用户偏好分类。
 3. **核验**：确认候选为 iOS 美区 App Store 英文名、买断制、支持离线（不确定项标注 ⚠️）；核对价格与 HowLongToBeat 通关时间。
 4. **按类评分与说明**：读取 `references/categories.md`，**严格使用对应分类的独立评价标准**与「应做好 / 可忽略」维度撰写推荐理由；再按 `references/rating.md` 给出 2–5 星及一句话依据；禁止跨分类套用标准。

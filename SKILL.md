@@ -35,26 +35,27 @@ description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供�
 
 | 文件 | 用途 | 是否可作为推荐来源 |
 | --- | --- | --- |
-| [references/list-collection.md](references/list-collection.md) | 已收藏，仅作画面/品质基准参考，按六类分组 | 否 |
+| [references/list-collection.md](references/list-collection.md) | 已收藏，仅作画面/品质基准与分档校准锚点，按六类分组，每条 3–5分 评分标注 | 否 |
 | [references/list-excluded.md](references/list-excluded.md) | 已排除，永久跳过 | 否 |
-| [references/list-recommended.md](references/list-recommended.md) | 本对话已推荐，会话内跳过；新对话不继承 | 否 |
+| [references/reccache.md](references/reccache.md) | 本对话已推荐缓存，会话内跳过；新对话不继承 | 否 |
 
 长列表可用脚本做确定性查重与追加，避免漏判：
 
 ```bash
 python3 scripts/lists.py check "Game Name" --session-file <会话状态文件>
-python3 scripts/lists.py add --list excluded|collection|recommended --name "Game Name" [--category 分类] [--session-file <会话状态文件>]
+python3 scripts/lists.py add --list excluded|collection|recommended --name "Game Name" [--category 分类] [--rating 评分] [--session-file <会话状态文件>]
 ```
 
-`--session-file` 仅用于会话级「已推荐」记录，建议指向当前工作区内的临时状态文件，不要写入 skill 目录；新对话直接忽略该文件，改以用户提供的已排除列表为准。
+`--session-file` 仅用于会话级「已推荐」记录，建议指向当前工作区内的临时状态文件，不要写入 skill 目录；新对话直接忽略该文件，改以用户提供的已排除列表为准。新增收藏条目须显式指定 `--rating`，避免默认分档写错。
 
 ## 解耦维护约定
 
 - 改分类定义、标准或「应做好 / 可忽略」维度 → 只改 `references/categories.md`
-- 改星级档位、亮点/短板定义或评分细则 → 只改 `references/rating.md`
+- 改星级档位、亮点/短板定义、评分细则或收藏分档锚点 → 只改 `references/rating.md`
 - 改输出字段、措辞或格式 → 只改 `references/output-format.md`
 - 改排除/多轮规则 → 只改 `references/exclusion-rules.md`
-- 增删收藏或排除项 → 只改对应 `references/list-*.md`（列表内一行一条，英文名严格区分大小写和空格）
+- 增删收藏或排除项 → 只改对应 `references/list-*.md`（列表内一行一条，英文名严格区分大小写和空格；收藏项按 `英文名 | 评分` 书写）
+- 维护会话级「已推荐」缓存 → 只改 `references/reccache.md` 或会话状态文件，勿并入维护型列表
 - 调整场景流程步骤 → 只改对应 `references/workflow-*.md`；仅新增用户场景时才新建流程并在「场景路由」登记
 - 调整或新增具体功能 → 只改对应 `references/*.md` 并在「共享能力」登记，由流程按需引用，不要新增场景入口
 - 本文件只保留场景路由、共享能力索引与约定，不复制具体规则或列表内容

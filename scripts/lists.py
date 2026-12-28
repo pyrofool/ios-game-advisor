@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""列表查重与追加工具：读取 references/list-*.md 与可选会话状态文件。"""
+"""列表查重与追加工具：读取 references/list-*.md、references/reccache.md 与可选会话状态文件。"""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ REFS = Path(__file__).resolve().parent.parent / "references"
 LIST_FILES = {
     "collection": REFS / "list-collection.md",
     "excluded": REFS / "list-excluded.md",
-    "recommended": REFS / "list-recommended.md",
+    "recommended": REFS / "reccache.md",
 }
 CATEGORIES = ["休闲冒险", "休闲艺术", "生存制作", "故事冒险", "故事解谜", "策略"]
 
@@ -28,7 +28,7 @@ def parse_entries(path):
             continue
         if not line or line.startswith("#") or line.startswith(">"):
             continue
-        entries.append((lineno, line, category))
+        entries.append((lineno, line.split(" | ", 1)[0].strip(), category))
     return entries
 
 
@@ -92,11 +92,15 @@ def cmd_add(args):
     if args.list == "collection" and not args.category:
         print("错误：添加到 collection 需指定 --category", file=sys.stderr)
         sys.exit(1)
+    if args.list == "collection" and not args.rating:
+        print("错误：添加到 collection 需指定 --rating（如 5分）", file=sys.stderr)
+        sys.exit(1)
     if args.category and args.category not in CATEGORIES:
         print(f"错误：未知分类 {args.category}", file=sys.stderr)
         sys.exit(1)
-    append_line(Path(target), name, after_category=args.category if args.list == "collection" else None)
-    print(f"已追加到 {target}：{name}")
+    display = f"{name} | {args.rating}" if args.list == "collection" else name
+    append_line(Path(target), display, after_category=args.category if args.list == "collection" else None)
+    print(f"已追加到 {target}：{display}")
 
 
 def main():
@@ -110,6 +114,7 @@ def main():
     p_add.add_argument("--list", choices=list(LIST_FILES), required=True)
     p_add.add_argument("--name", required=True)
     p_add.add_argument("--category", choices=CATEGORIES, default=None)
+    p_add.add_argument("--rating", default=None, help="收藏列表条目的评分标注（collection 必填，如 3分/4分/5分）")
     p_add.add_argument("--session-file", default=None)
     p_add.set_defaults(func=cmd_add)
     args = parser.parse_args()
