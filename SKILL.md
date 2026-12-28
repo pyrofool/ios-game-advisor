@@ -1,6 +1,6 @@
 ---
 name: ios-game-advisor
-description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供单款 iOS 游戏名称或截图要求评估、判断是否值得买/是否符合偏好，或要求按收藏偏好主动推荐 iOS 美区买断制离线游戏时使用。涵盖六类分类隔离标准、单游戏评估、主动推荐、已收藏/已排除列表去重、无剧透简介、平均通关时间与付费风险提示。触发词：推荐游戏、评估这款游戏、值不值得买、iOS 游戏、App Store 游戏、买断制、离线单机游戏。
+description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供单款 iOS 游戏名称或截图要求评估、判断是否值得买/是否符合偏好，或要求按收藏偏好主动推荐 iOS 美区买断制离线游戏时使用。涵盖六类分类隔离标准、2–5 星评分原则、单游戏评估、主动推荐、已收藏/已排除列表去重、无剧透简介、平均通关时间与付费风险提示。触发词：推荐游戏、评估这款游戏、值不值得买、打几星、iOS 游戏、App Store 游戏、买断制、离线单机游戏。
 ---
 
 # iOS 美区 App Store 游戏推荐与评估助手
@@ -14,6 +14,7 @@ description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供�
 | 用户提供单款游戏截图或名称，要求评估 | [references/workflow-evaluate.md](references/workflow-evaluate.md) |
 | 用户要求推荐游戏，或新对话开始 | [references/workflow-recommend.md](references/workflow-recommend.md) |
 | 判定分类、理解分类标准或分类边界 | [references/categories.md](references/categories.md) |
+| 评定 2–5 星、判断亮点/短板档位 | [references/rating.md](references/rating.md) |
 | 组织输出、通关时间、命名、免责标注 | [references/output-format.md](references/output-format.md) |
 | 判断某游戏是否需要排除、维护排除状态 | [references/exclusion-rules.md](references/exclusion-rules.md) |
 
@@ -38,7 +39,8 @@ python3 scripts/lists.py add --list excluded|collection|recommended --name "Game
 
 ## 解耦维护约定
 
-- 改分类定义或标准 → 只改 `references/categories.md`
+- 改分类定义、标准或「应做好 / 可忽略」维度 → 只改 `references/categories.md`
+- 改星级档位、亮点/短板定义或评分细则 → 只改 `references/rating.md`
 - 改输出字段、措辞或格式 → 只改 `references/output-format.md`
 - 改排除/多轮规则 → 只改 `references/exclusion-rules.md`
 - 增删收藏或排除项 → 只改对应 `references/list-*.md`（列表内一行一条，英文名严格区分大小写和空格）
