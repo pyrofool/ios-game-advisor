@@ -1,6 +1,6 @@
 ---
 name: ios-game-advisor
-description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供单款 iOS 游戏名称或截图要求评估、判断是否值得买/是否符合偏好，或要求按收藏偏好主动推荐 iOS 美区买断制离线游戏时使用。涵盖六类分类隔离标准、2–5 星评分原则、单游戏评估、主动推荐、已收藏/已排除列表去重、无剧透简介、平均通关时间与付费风险提示。触发词：推荐游戏、评估这款游戏、值不值得买、打几星、iOS 游戏、App Store 游戏、买断制、离线单机游戏。
+description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供单款 iOS 游戏名称或截图要求评估、判断是否值得买/是否符合偏好，或要求按收藏偏好主动推荐 iOS 美区买断制离线游戏时使用。涵盖六类分类隔离标准、2–5 星评分原则、3–5分 口味评分与收藏锚点校准、单游戏评估、主动推荐、已收藏/已排除列表去重、无剧透简介、平均通关时间与付费风险提示。触发词：推荐游戏、评估这款游戏、值不值得买、打几星、打几分、iOS 游戏、App Store 游戏、买断制、离线单机游戏。
 ---
 
 # iOS 美区 App Store 游戏推荐与评估助手
@@ -23,8 +23,8 @@ description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供�
 | 能力 | 文件 | 作用 |
 | --- | --- | --- |
 | 分类判定与独立标准 | [references/categories.md](references/categories.md) | 判定六类归属，按类取「应做好 / 可忽略」维度 |
-| 星级评定 | [references/rating.md](references/rating.md) | 2–5 星档位、亮点/短板定义、信息不足处理 |
-| 输出格式 | [references/output-format.md](references/output-format.md) | 硬性字段、通关时间三档、付费决策表达、⚠️ 标注 |
+| 评分与星级评定 | [references/rating.md](references/rating.md) | 3–5分 评分口径、2–5 星档位、亮点/短板定义、收藏分档锚点、信息不足处理 |
+| 输出格式 | [references/output-format.md](references/output-format.md) | 硬性字段（含评分/星级）、通关时间三档、付费决策表达、⚠️ 标注 |
 | 排除与多轮状态 | [references/exclusion-rules.md](references/exclusion-rules.md) | 排除来源、会话边界、查重执行、排除状态维护 |
 
 全局约束：两类流程均须遵守 [references/categories.md](references/categories.md) 的**分类隔离规则**——评估或推荐时只用对应分类的标准，绝对禁止跨分类套用标准。
@@ -51,7 +51,7 @@ python3 scripts/lists.py add --list excluded|collection|recommended --name "Game
 ## 解耦维护约定
 
 - 改分类定义、标准或「应做好 / 可忽略」维度 → 只改 `references/categories.md`
-- 改星级档位、亮点/短板定义、评分细则或收藏分档锚点 → 只改 `references/rating.md`
+- 改星级档位、评分口径、亮点/短板定义、评分细则或收藏分档锚点 → 只改 `references/rating.md`
 - 改输出字段、措辞或格式 → 只改 `references/output-format.md`
 - 改排除/多轮规则 → 只改 `references/exclusion-rules.md`
 - 增删收藏或排除项 → 只改对应 `references/list-*.md`（列表内一行一条，英文名严格区分大小写和空格；收藏项按 `英文名 | 评分` 书写）
