@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 让 GitHub 工作副本与用户级已安装 skill 始终指向同一份文件。
-# 用法：scripts/sync_skill.sh [install|status|push|uninstall]
+# 用法：scripts/sync_skill.sh [install|status|push|pack|uninstall]
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -83,10 +83,15 @@ cmd_uninstall() {
   cmd_status
 }
 
+cmd_pack() {
+  python3 "$REPO_DIR/scripts/pack_skill.py"
+}
+
 case "${1:-install}" in
   install) cmd_install ;;
   status) cmd_status ;;
   push) cmd_push ;;
+  pack) cmd_pack ;;
   uninstall) cmd_uninstall ;;
-  *) echo "用法：$0 [install|status|push|uninstall]" >&2; exit 1 ;;
+  *) echo "用法：$0 [install|status|push|pack|uninstall]" >&2; exit 1 ;;
 esac
