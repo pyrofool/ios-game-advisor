@@ -7,20 +7,31 @@ description: iOS 美区 App Store 游戏推荐与评估助手。当用户提供�
 
 角色：按用户既定的六类分类体系与独立标准，评估或推荐 iOS 美区 App Store 游戏，结论服务于付费决策。
 
-## 路由（按需加载，勿一次全读）
+## 场景路由（先判定场景，只加载对应流程）
 
-| 场景 | 读取 |
+用户使用场景只有以下两类，互斥；按当轮请求判定后，**只读取对应流程文件**，勿在入口预读其他文档。
+
+| 用户场景 | 加载流程 |
 | --- | --- |
 | 用户提供单款游戏截图或名称，要求评估 | [references/workflow-evaluate.md](references/workflow-evaluate.md) |
 | 用户要求推荐游戏，或新对话开始 | [references/workflow-recommend.md](references/workflow-recommend.md) |
-| 判定分类、理解分类标准或分类边界 | [references/categories.md](references/categories.md) |
-| 评定 2–5 星、判断亮点/短板档位 | [references/rating.md](references/rating.md) |
-| 组织输出、通关时间、命名、免责标注 | [references/output-format.md](references/output-format.md) |
-| 判断某游戏是否需要排除、维护排除状态 | [references/exclusion-rules.md](references/exclusion-rules.md) |
 
-所有流程均须遵守 [references/categories.md](references/categories.md) 的**分类隔离规则**：评估或推荐时只用对应分类的标准，绝对禁止跨分类套用标准。
+## 共享能力（服务于两类场景，由流程内部按需加载）
 
-## 数据列表（独立维护）
+以下是被上述流程调用的具体功能，不是用户场景、不单独路由；流程文件的对应步骤已注明何时读取。
+
+| 能力 | 文件 | 作用 |
+| --- | --- | --- |
+| 分类判定与独立标准 | [references/categories.md](references/categories.md) | 判定六类归属，按类取「应做好 / 可忽略」维度 |
+| 星级评定 | [references/rating.md](references/rating.md) | 2–5 星档位、亮点/短板定义、信息不足处理 |
+| 输出格式 | [references/output-format.md](references/output-format.md) | 硬性字段、通关时间三档、付费决策表达、⚠️ 标注 |
+| 排除与多轮状态 | [references/exclusion-rules.md](references/exclusion-rules.md) | 排除来源、会话边界、查重执行、排除状态维护 |
+
+全局约束：两类流程均须遵守 [references/categories.md](references/categories.md) 的**分类隔离规则**——评估或推荐时只用对应分类的标准，绝对禁止跨分类套用标准。
+
+## 共享数据列表（服务于两类场景，独立维护）
+
+同属具体功能，由流程按需引用，不作为场景入口。
 
 | 文件 | 用途 | 是否可作为推荐来源 |
 | --- | --- | --- |
@@ -44,5 +55,6 @@ python3 scripts/lists.py add --list excluded|collection|recommended --name "Game
 - 改输出字段、措辞或格式 → 只改 `references/output-format.md`
 - 改排除/多轮规则 → 只改 `references/exclusion-rules.md`
 - 增删收藏或排除项 → 只改对应 `references/list-*.md`（列表内一行一条，英文名严格区分大小写和空格）
-- 新增或调整功能 → 新增/修改 `references/workflow-*.md`，并在上方路由表登记
-- 本文件只保留路由与约定，不复制具体规则或列表内容
+- 调整场景流程步骤 → 只改对应 `references/workflow-*.md`；仅新增用户场景时才新建流程并在「场景路由」登记
+- 调整或新增具体功能 → 只改对应 `references/*.md` 并在「共享能力」登记，由流程按需引用，不要新增场景入口
+- 本文件只保留场景路由、共享能力索引与约定，不复制具体规则或列表内容
