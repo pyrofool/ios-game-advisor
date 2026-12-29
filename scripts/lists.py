@@ -98,7 +98,7 @@ def cmd_add(args):
     if args.category and args.category not in CATEGORIES:
         print(f"错误：未知分类 {args.category}", file=sys.stderr)
         sys.exit(1)
-    display = f"{name} | {args.rating}" if args.list == "collection" else name
+    display = f"{name} | {args.rating} | {args.reason}".rstrip() if args.list == "collection" else name
     append_line(Path(target), display, after_category=args.category if args.list == "collection" else None)
     print(f"已追加到 {target}：{display}")
 
@@ -115,6 +115,7 @@ def main():
     p_add.add_argument("--name", required=True)
     p_add.add_argument("--category", choices=CATEGORIES, default=None)
     p_add.add_argument("--rating", default=None, help="收藏列表条目的评分标注（collection 必填，如 3分/4分/5分）")
+    p_add.add_argument("--reason", default="", help="用户确认的评分理由（collection 可选，留空表示待补充）")
     p_add.add_argument("--session-file", default=None)
     p_add.set_defaults(func=cmd_add)
     args = parser.parse_args()
