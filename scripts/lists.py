@@ -13,6 +13,7 @@ LIST_FILES = {
     "recommended": REFS / "reccache.md",
 }
 CATEGORIES = ["休闲冒险", "休闲艺术", "生存制作", "故事冒险", "故事解谜", "策略"]
+RATINGS = ["2 星", "3 星", "4 星", "5 星"]
 
 
 def parse_entries(path):
@@ -93,7 +94,10 @@ def cmd_add(args):
         print("错误：添加到 collection 需指定 --category", file=sys.stderr)
         sys.exit(1)
     if args.list == "collection" and not args.rating:
-        print("错误：添加到 collection 需指定 --rating（如 5分）", file=sys.stderr)
+        print('错误：添加到 collection 需指定 --rating（如 "5 星"）', file=sys.stderr)
+        sys.exit(1)
+    if args.list == "collection" and args.rating not in RATINGS:
+        print(f"错误：星级只接受 2–5 星整数（{'/'.join(RATINGS)}）", file=sys.stderr)
         sys.exit(1)
     if args.category and args.category not in CATEGORIES:
         print(f"错误：未知分类 {args.category}", file=sys.stderr)
@@ -114,7 +118,7 @@ def main():
     p_add.add_argument("--list", choices=list(LIST_FILES), required=True)
     p_add.add_argument("--name", required=True)
     p_add.add_argument("--category", choices=CATEGORIES, default=None)
-    p_add.add_argument("--rating", default=None, help="收藏列表条目的评分标注（collection 必填，如 3分/4分/5分）")
+    p_add.add_argument("--rating", default=None, help="收藏列表条目的星级标注（collection 必填，如 3 星/4 星/5 星）")
     p_add.add_argument("--reason", default="", help="用户确认的评分理由（collection 可选，留空表示待补充）")
     p_add.add_argument("--session-file", default=None)
     p_add.set_defaults(func=cmd_add)
